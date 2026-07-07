@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#17130f" />
+  <title>سَعْي Planner</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ember-field" id="emberField" aria-hidden="true"></div>
+  <div class="app-shell" id="appShell">
+    <aside class="panel library-panel" aria-label="Bibliothèque de blocs">
+      <header class="brand-wrap">
+        <button class="brand" id="brandBtn" aria-label="Accueil">
+          <span class="brand-ar">سَعْي</span>
+          <span class="brand-latin">planner</span>
+        </button>
+      </header>
+
+      <section class="library-section">
+        <div class="section-heading compact-heading">
+          <div>
+            <p class="eyebrow">Blocs prêts à l’emploi</p>
+            <h2>Composer la journée</h2>
+          </div>
+          <button class="icon-btn" id="newCustomBlockBtn" title="Créer un bloc personnalisé">＋</button>
+        </div>
+        <p class="section-help">Glisse un bloc au milieu, ou clique simplement dessus.</p>
+
+        <div class="block-library" id="blockLibrary">
+          <button class="template-card deep" draggable="true" data-template="deep">
+            <span class="template-mark"></span>
+            <span class="template-copy">
+              <strong>Travail profond</strong>
+              <small>50 min · focus protégé</small>
+            </span>
+            <span class="template-add">＋</span>
+          </button>
+          <button class="template-card light" draggable="true" data-template="light">
+            <span class="template-mark"></span>
+            <span class="template-copy">
+              <strong>Travail léger</strong>
+              <small>30 min · tâches souples</small>
+            </span>
+            <span class="template-add">＋</span>
+          </button>
+          <button class="template-card break" draggable="true" data-template="break">
+            <span class="template-mark"></span>
+            <span class="template-copy">
+              <strong>Pause</strong>
+              <small>10 min · récupération</small>
+            </span>
+            <span class="template-add">＋</span>
+          </button>
+          <button class="template-card free" draggable="true" data-template="free">
+            <span class="template-mark"></span>
+            <span class="template-copy">
+              <strong>Temps libre</strong>
+              <small>30 min · espace non cadré</small>
+            </span>
+            <span class="template-add">＋</span>
+          </button>
+        </div>
+      </section>
+
+      <nav class="side-nav utility-nav" aria-label="Outils personnels">
+        <button class="nav-chip" data-view="quran">
+          <span class="nav-icon">۞</span><span>Coran</span>
+        </button>
+        <button class="nav-chip" data-view="dhikr">
+          <span class="nav-icon">◌</span><span>Dhikr</span>
+        </button>
+        <button class="nav-chip" data-view="notes">
+          <span class="nav-icon">✎</span><span>Carnet</span>
+        </button>
+      </nav>
+
+      <section class="prayer-card">
+        <div class="prayer-head">
+          <div>
+            <p class="eyebrow">Pauses prière</p>
+            <h3 id="nextPrayerLabel">Localisation requise</h3>
+          </div>
+          <button class="icon-btn soft" id="locateBtn" title="Utiliser ma position">⌖</button>
+        </div>
+        <div class="prayer-times" id="prayerTimes"></div>
+        <div class="prayer-actions">
+          <label class="switch-row">
+            <input type="checkbox" id="adhanToggle" checked>
+            <span class="switch"></span>
+            <span>Adhan automatique</span>
+          </label>
+
+        </div>
+      </section>
+
+      <footer class="sidebar-footer">
+        <a class="github-link" href="https://github.com/yolita1" target="_blank" rel="noreferrer" aria-label="GitHub de Youssef">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .7a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.56v-2.2c-3.22.7-3.9-1.37-3.9-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.06-.73.08-.72.08-.72 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.4.97.1-.76.4-1.27.74-1.56-2.57-.3-5.28-1.29-5.28-5.72 0-1.26.45-2.3 1.2-3.1-.12-.3-.52-1.47.11-3.06 0 0 .98-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.18-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.06.75.8 1.2 1.84 1.2 3.1 0 4.44-2.72 5.41-5.3 5.71.42.36.79 1.06.79 2.14v3.18c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .7Z"/></svg>
+          <span>@yolita1</span>
+        </a>
+        <button class="theme-toggle" id="themeToggle" aria-label="Changer de thème"><span>☾</span></button>
+      </footer>
+    </aside>
+
+    <div class="resize-handle" data-resize="left" aria-hidden="true"></div>
+
+    <main class="panel timeline-panel" id="plannerView">
+      <header class="timeline-header">
+        <div class="timeline-heading-wrap">
+          <p class="eyebrow" id="todayLabel"></p>
+        </div>
+        <div class="header-actions">
+          <button class="secondary-btn" id="clearBlocksBtn">Vider</button>
+          <button class="primary-btn" id="startDayBtn">Commencer</button>
+        </div>
+      </header>
+
+      <section class="timeline-summary">
+        <div class="summary-item">
+          <span>Début</span>
+          <strong id="dayStartTime">—</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span>Fin estimée</span>
+          <strong id="dayEndTime">—</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-item">
+          <span>Temps planifié</span>
+          <strong id="plannedDuration">0 min</strong>
+        </div>
+      </section>
+
+      <section class="timeline-stack" id="timelineStack" aria-live="polite"></section>
+
+      <button class="drop-zone" id="dropZone">
+        <span>＋</span>
+        <span>Dépose un bloc ici</span>
+      </button>
+    </main>
+
+    <div class="trash-drop" id="trashDrop" aria-hidden="true">🗑 Supprimer le bloc</div>
+
+    <div class="resize-handle" data-resize="right" aria-hidden="true"></div>
+
+    <aside class="panel focus-panel" id="focusPanel">
+      <div class="focus-surface">
+        <div class="focus-topbar">
+          <div class="focus-context">
+            <span class="status-dot" id="statusDot"></span>
+            <div>
+              <p id="activeTypeLabel">Prêt à commencer</p>
+              <strong id="activeBlockTitle">Choisis un bloc dans ta journée</strong>
+            </div>
+          </div>
+          <div class="focus-top-actions">
+            <button class="focus-notes-btn" id="focusNotesBtn" title="Ouvrir mes notes">✎ Notes</button>
+            <button class="undo-skip-btn" id="undoSkipBtn" hidden>↶ Revenir</button>
+            <button class="icon-btn focus-expand" id="focusExpandBtn" title="Agrandir la partie droite">⛶</button>
+          </div>
+        </div>
+
+        <section class="timer-stage">
+          <p class="timer-kicker" id="timerKicker" lang="ar" dir="rtl">بِسْمِ اللهِ</p>
+          <div class="timer-display" id="timerDisplay" aria-label="Temps restant modifiable" title="Clique directement sur les chiffres pour modifier le temps">
+            <input class="timer-segment timer-hours" id="timerHoursInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Heures" hidden>
+            <span class="timer-colon timer-hours-colon" id="timerHoursColon" hidden>:</span>
+            <input class="timer-segment timer-minutes" id="timerMinutesInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Minutes" value="00">
+            <span class="timer-colon">:</span>
+            <input class="timer-segment timer-seconds" id="timerSecondsInput" type="text" inputmode="numeric" autocomplete="off" spellcheck="false" aria-label="Secondes" value="00">
+          </div>
+          <div class="timer-progress-track"><span id="timerProgress"></span></div>
+          <div class="timer-meta">
+            <span id="timerElapsed">0 min écoulée</span>
+            <span id="timerEndAt">—</span>
+          </div>
+          <div class="timer-controls" id="timerControls">
+            <button class="round-control small add-time-trigger" id="addTimeTriggerBtn" title="Ajouter 5 minutes">＋</button>
+            <button class="round-control main" id="playPauseTimerBtn" title="Démarrer ou mettre en pause">
+              <span class="control-glyph is-play" id="timerPlayIcon" aria-hidden="true"></span>
+            </button>
+            <button class="round-control small" id="skipBlockBtn" title="Passer au bloc suivant">↠</button>
+          </div>
+          <div class="paused-time-actions" id="pausedTimeActions" hidden>
+            <button type="button" data-add-minutes="1">+1 min</button>
+            <button type="button" data-add-minutes="5">+5 min</button>
+          </div>
+          <div class="escape-hint" id="escapeHint">Maintiens Échap 1,5 s pour quitter le mode concentration</div>
+        </section>
+
+        <section class="cassette-card">
+          <div class="cassette-header">
+            <div>
+              <p class="eyebrow">Tilawa</p>
+              <h3 id="nowPlayingTitle">Al-Fatiha</h3>
+            </div>
+          </div>
+
+          <div class="cassette-deck" id="cassetteDeck">
+            <div class="cassette-label-strip" aria-hidden="true"></div>
+            <div class="cassette-window">
+              <div class="reel left-reel"><span></span></div>
+              <div class="tape-path"><span></span></div>
+              <div class="reel right-reel"><span></span></div>
+            </div>
+            <div class="cassette-caption">
+              <span id="cassetteReciterLabel">Al-Hussary</span>
+              <span id="cassetteSurahLabel">سورة الفاتحة</span>
+            </div>
+          </div>
+
+          <div class="audio-selects">
+            <label>
+              <span>Récitateur</span>
+              <select id="reciterSelect"></select>
+            </label>
+            <label>
+              <span>Sourate</span>
+              <select id="surahSelect"></select>
+            </label>
+          </div>
+
+          <div class="audio-progress-row">
+            <span id="audioCurrent">0:00</span>
+            <input type="range" id="audioSeek" min="0" max="1000" value="0" aria-label="Avancer dans la sourate">
+            <span id="audioDuration">0:00</span>
+          </div>
+
+          <div class="audio-controls">
+            <button class="audio-icon-btn" id="prevSurahBtn" title="Sourate précédente">⏮</button>
+            <button class="audio-play-btn" id="audioPlayBtn" title="Lecture ou pause">
+              <span class="control-glyph is-play" id="audioPlayIcon" aria-hidden="true"></span>
+            </button>
+            <button class="audio-icon-btn" id="nextSurahBtn" title="Sourate suivante">⏭</button>
+            <div class="volume-control">
+              <span>VOL</span>
+              <input type="range" id="volumeRange" min="0" max="100" value="70" aria-label="Volume">
+            </div>
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <audio id="quranAudio" preload="metadata"></audio>
+  <audio id="adhanAudio" preload="auto" src="https://media.assabile.com/assabile/adhan_3435370/0bf83c80b583.mp3"></audio>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+  <section class="modal sheet-modal" id="blockModal" hidden aria-modal="true" role="dialog" aria-labelledby="blockModalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Réglages du bloc</p>
+        <h2 id="blockModalTitle">Configurer</h2>
+      </div>
+      <button class="icon-btn" data-close-modal>×</button>
+    </div>
+    <form id="blockForm" class="settings-form">
+      <input type="hidden" id="editingBlockId">
+      <div class="form-grid two-cols">
+        <label class="field span-2">
+          <span>Nom du bloc</span>
+          <input id="blockNameInput" type="text" maxlength="60" placeholder="Ex. Mathématiques, physique, DM…" required>
+        </label>
+        <label class="field">
+          <span>Type</span>
+          <select id="blockTypeInput">
+            <option value="deep">Travail profond</option>
+            <option value="light">Travail léger</option>
+            <option value="break">Pause</option>
+            <option value="free">Temps libre</option>
+            <option value="custom">Personnalisé</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Durée</span>
+          <div class="number-stepper">
+            <button type="button" data-step="-5" data-target="blockDurationInput">−</button>
+            <input id="blockDurationInput" type="number" min="5" max="360" step="5" value="50">
+            <button type="button" data-step="5" data-target="blockDurationInput">＋</button>
+          </div>
+        </label>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-head">
+          <div>
+            <h3>Rythme</h3>
+            <p>Simple ou fractionné avec pauses automatiques.</p>
+          </div>
+          <label class="switch-row only-switch">
+            <input type="checkbox" id="intervalModeInput">
+            <span class="switch"></span>
+          </label>
+        </div>
+        <div class="form-grid three-cols interval-fields" id="intervalFields">
+          <label class="field">
+            <span>Travail</span>
+            <input id="workMinutesInput" type="number" min="10" max="180" step="5" value="25">
+          </label>
+          <label class="field">
+            <span>Pause</span>
+            <input id="breakMinutesInput" type="number" min="5" max="60" step="5" value="5">
+          </label>
+          <label class="field">
+            <span>Cycles</span>
+            <input id="cyclesInput" type="number" min="1" max="8" value="2">
+          </label>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-head">
+          <div>
+            <h3>Sortie du bloc</h3>
+            <p>Choisis le niveau de friction avant de quitter.</p>
+          </div>
+        </div>
+        <div class="segmented-options" id="lockOptions">
+          <label><input type="radio" name="lockMode" value="free" checked><span>Libre</span><small>Quitter immédiatement</small></label>
+          <label><input type="radio" name="lockMode" value="confirm"><span>Confirmation</span><small>Demande une validation</small></label>
+          <label><input type="radio" name="lockMode" value="protected"><span>Protégé</span><small>Maintenir pour sortir</small></label>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Note facultative</span>
+        <textarea id="blockNoteInput" rows="3" placeholder="Objectif, chapitre, consigne…"></textarea>
+      </label>
+
+      <div class="modal-actions">
+        <button type="button" class="danger-btn" id="deleteBlockBtn">Supprimer</button>
+        <div class="modal-actions-right">
+          <button type="button" class="secondary-btn" data-close-modal>Annuler</button>
+          <button type="submit" class="primary-btn">Enregistrer</button>
+        </div>
+      </div>
+    </form>
+  </section>
+
+  <section class="modal large-modal" id="quranModal" hidden aria-modal="true" role="dialog" aria-labelledby="quranModalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Progression personnelle</p>
+        <h2 id="quranModalTitle">Les 114 sourates</h2>
+      </div>
+      <button class="icon-btn" data-close-modal>×</button>
+    </div>
+    <div class="modal-toolbar">
+      <label class="search-field"><span>⌕</span><input id="quranSearch" type="search" placeholder="Rechercher une sourate"></label>
+      <select id="quranFilter">
+        <option value="all">Toutes</option>
+        <option value="none">Jamais commencées</option>
+        <option value="progress">En cours</option>
+        <option value="read">Lues</option>
+        <option value="listened">Écoutées</option>
+      </select>
+    </div>
+    <div class="surah-grid" id="surahGrid"></div>
+  </section>
+
+  <section class="modal large-modal dhikr-modal" id="dhikrModal" hidden aria-modal="true" role="dialog" aria-labelledby="dhikrModalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Rappel quotidien</p>
+        <h2 id="dhikrModalTitle">Dhikr</h2>
+      </div>
+      <button class="icon-btn" data-close-modal>×</button>
+    </div>
+    <div class="dhikr-layout">
+      <div class="tasbih-card">
+        <p class="eyebrow">Compteur</p>
+        <h3 id="dhikrCurrentLabel">Istighfar</h3>
+        <button class="tasbih-counter" id="tasbihCounter"><span id="tasbihCount">0</span><small>appuie pour compter</small></button>
+        <div class="tasbih-actions">
+          <button class="secondary-btn" id="tasbihResetBtn">Réinitialiser</button>
+          <button class="primary-btn" id="tasbihNextBtn">Suivant</button>
+        </div>
+      </div>
+      <div class="dhikr-list-wrap">
+        <div class="section-heading compact-heading"><div><p class="eyebrow">Routine</p><h3>Aujourd’hui</h3></div></div>
+        <div class="dhikr-list" id="dhikrList"></div>
+        <div class="adhkar-launchers">
+          <button class="adhkar-launch" type="button" data-open-adhkar="morning">
+            <span class="adhkar-launch-icon">☀</span>
+            <span class="adhkar-launch-copy"><strong>Adhkār du matin</strong><small id="morningAdhkarProgress">Ouvrir la liste</small></span>
+            <span class="adhkar-launch-arrow">›</span>
+          </button>
+          <button class="adhkar-launch" type="button" data-open-adhkar="evening">
+            <span class="adhkar-launch-icon">☾</span>
+            <span class="adhkar-launch-copy"><strong>Adhkār du soir</strong><small id="eveningAdhkarProgress">Ouvrir la liste</small></span>
+            <span class="adhkar-launch-arrow">›</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="adhkar-detail" id="adhkarDetail" hidden>
+      <div class="adhkar-detail-head">
+        <button class="secondary-btn" type="button" id="adhkarBackBtn">← Retour au dhikr</button>
+        <div>
+          <p class="eyebrow" id="adhkarPeriodLabel">Adhkār</p>
+          <h3 id="adhkarDetailTitle">Adhkār du matin</h3>
+        </div>
+      </div>
+      <div class="adhkar-items" id="adhkarItems"></div>
+    </div>
+  </section>
+
+  <section class="modal large-modal notebook-modal" id="notesModal" hidden aria-modal="true" role="dialog" aria-labelledby="notesModalTitle">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow">Carnet personnel</p>
+        <h2 id="notesModalTitle">Mes notes</h2>
+      </div>
+      <button class="icon-btn" data-close-modal>×</button>
+    </div>
+    <div class="notebook-page is-active" id="notesPage">
+      <div class="note-composer">
+        <input id="noteTitleInput" type="text" placeholder="Titre de la note">
+        <textarea id="noteBodyInput" rows="5" placeholder="Écris librement ici…"></textarea>
+        <div class="note-composer-footer">
+          <span>Enregistré localement</span>
+          <button class="primary-btn" id="saveNoteBtn">Ajouter la note</button>
+        </div>
+      </div>
+      <div class="notes-grid" id="notesGrid"></div>
+    </div>
+  </section>
+
+  <section class="completion-card" id="completionCard" hidden>
+    <p class="eyebrow">Entre deux blocs</p>
+    <h3 id="completionTitle">Dou‘a</h3>
+    <p class="dua-arabic" id="completionArabic" lang="ar" dir="rtl"></p>
+    <p class="dua-translation" id="completionText"></p>
+    <p class="dua-source" id="completionSource"></p>
+    <button class="primary-btn" id="completionContinueBtn">Continuer</button>
+  </section>
+
+  <button class="adhan-stop-btn adhan-floating-stop" id="stopAdhanBtn" hidden aria-live="polite" aria-label="Arrêter l’adhan en cours">
+    <span class="stop-square" aria-hidden="true"></span>
+    <span>Arrêter l’adhan</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
